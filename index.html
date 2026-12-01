@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>برج المملكة – واقع معزز | وجهتنا</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@3.5.0/dist/model-viewer.min.js"></script>
+<style>
+:root{--brown:#4a2f24;--gold:#e5bf8e;--cream:#f5ebdd}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;background:var(--brown);color:var(--cream);font-family:"Cairo","Tajawal",system-ui,sans-serif}
+body{display:flex;flex-direction:column;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
+header{text-align:center;padding:14px 14px 4px}
+header h1{font-size:24px;color:var(--gold)}
+header p{font-size:14px}
+model-viewer{flex:1;width:100%;min-height:0;background:radial-gradient(circle at 50% 35%,#7a4d36,#4a2f24 70%);--poster-color:transparent}
+#arBtn{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);background:var(--gold);color:var(--brown);border:0;border-radius:30px;padding:16px 26px;font:700 18px inherit;font-family:inherit;box-shadow:0 6px 18px rgba(0,0,0,.45);white-space:nowrap}
+.steps{padding:10px 18px 14px;text-align:center;font-size:14px;line-height:1.8}
+.steps b{color:var(--gold)}
+#warn{display:none;background:#6b3b24;border:2px solid var(--gold);border-radius:12px;margin:8px 14px 0;padding:10px;font-size:14px;text-align:center}
+</style>
+</head>
+<body>
+<header><h1>برج المملكة 🇸🇦</h1><p>وجهتنا · الرياض · ٣٠٢ م</p></header>
+<div id="warn">الواقع المعزز يعمل من Safari على الآيفون أو Chrome على الأندرويد. افتح الرابط من المتصفح مباشرة.</div>
+<model-viewer id="mv" src="tower.glb" alt="مجسم برج المملكة"
+  ar ar-modes="webxr scene-viewer quick-look" ar-placement="floor" ar-scale="auto"
+  camera-controls auto-rotate shadow-intensity="1" shadow-softness="1"
+  exposure="1.1" environment-image="neutral" camera-orbit="30deg 80deg auto">
+  <button slot="ar-button" id="arBtn">📱 شوف البرج على الطاولة</button>
+</model-viewer>
+<div class="steps"><b>١.</b> اضغط الزر &nbsp; <b>٢.</b> وجّه الكاميرا على الطاولة وحرّك الجوال شوي &nbsp; <b>٣.</b> اضغط ليتثبت البرج، وكبّره بإصبعين</div>
+<script>
+var mv=document.getElementById('mv');
+mv.addEventListener('load',function(){
+  setTimeout(function(){if(!mv.canActivateAR)document.getElementById('warn').style.display='block'},800);
+});
+</script>
+</body>
+</html>
